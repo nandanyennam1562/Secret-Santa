@@ -2,7 +2,7 @@ const SUPABASE_URL = 'https://kmzyzisswqjzypsxwycf.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_DO2ZniHdXs5udXuin_Y3PA_VHDzUufU';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const EMAIL_REGEX = /^se26mcys0\d{2}@mahindrauniversity\.edu\.in$/i;
+const EMAIL_REGEX = /^se26(mcys|maid)\d{3}@mahindrauniversity\.edu\.in$/i;
 
 const ABOUT_ME_QUESTIONS = [
   {
