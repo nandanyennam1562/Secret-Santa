@@ -19,7 +19,7 @@
       <div class="header-center">
         <div class="eyebrow">Invite-Only Batch Exchange</div>
         <h1>Secret Santa 2026</h1>
-        <p class="subtitle">Mahindra University • Cybersecurity Batch</p>
+        <p class="subtitle">Mahindra University • Batch Exchange</p>
       </div>
 
       <div id="authMsg" class="msg"></div>
@@ -40,6 +40,9 @@
 
     <!-- HOME VIEW -->
     <div class="card hidden" id="homeView">
+      <div id="registeredTicker" class="ticker-bar hidden" aria-label="Registered participants">
+        <div id="tickerTrack" class="ticker-track"></div>
+      </div>
       <div class="header-center">
         <div class="eyebrow">🎄 Holiday Edition</div>
         <h1 id="welcomeHeading">Heyy!</h1>
@@ -114,7 +117,7 @@
 
       <div class="box">
         <label for="inviteEmail">Add Student to Allowlist</label>
-        <input type="email" id="inviteEmail" placeholder="se26mcys002@mahindrauniversity.edu.in" />
+        <input type="email" id="inviteEmail" placeholder="se26maid001@mahindrauniversity.edu.in" />
         <label for="inviteName">Full Name</label>
         <input type="text" id="inviteName" placeholder="Student Name" />
         <button type="button" class="primary" onclick="addAllowedUser()">Add Student</button>

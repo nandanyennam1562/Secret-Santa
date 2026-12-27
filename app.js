@@ -214,6 +214,7 @@ function openHomeView() {
   hideAllViews();
   document.getElementById('homeView').classList.remove('hidden');
   document.getElementById('adminBtn').classList.toggle('hidden', !currentUserIsAdmin);
+  loadRegisteredTicker();
 }
 
 function openAdminView() {
@@ -387,7 +388,7 @@ async function sendOtp(e) {
   const email = document.getElementById('email').value.trim().toLowerCase();
 
   if (!EMAIL_REGEX.test(email)) {
-    showMsg('authMsg', 'Please use your se26mcys0__@mahindrauniversity.edu.in email address.', 'error');
+    showMsg('authMsg', 'Please use your valid @mahindrauniversity.edu.in batch email address.', 'error');
     return;
   }
 
@@ -450,6 +451,29 @@ function updateStepper(status) {
   }
 }
 
+async function loadRegisteredTicker() {
+  const bar = document.getElementById('registeredTicker');
+  const track = document.getElementById('tickerTrack');
+  if (!bar || !track) return;
+
+  const { data, error } = await db.rpc('get_registered_names');
+  if (error || !Array.isArray(data) || data.length === 0) {
+    bar.classList.add('hidden');
+    track.innerHTML = '';
+    return;
+  }
+
+  track.innerHTML = data
+    .map(
+      (u) => `<span class="ticker-item"><span class="ticker-check">✓</span> ${escapeHtml(u.name)}</span>`
+    )
+    .join('');
+
+  const duration = Math.max(14, data.length * 2.5);
+  track.style.animationDuration = `${duration}s`;
+  bar.classList.remove('hidden');
+}
+
 async function loadHome(email) {
   currentUserEmail = email.trim().toLowerCase();
   hideAllViews();
@@ -480,6 +504,7 @@ async function loadHome(email) {
 
   const status = settings?.status || 'gathering';
   updateStepper(status);
+  await loadRegisteredTicker();
 
   if (status === 'gifting') {
     const { data: matches, error: matchErr } = await db.rpc('get_my_match');
@@ -588,6 +613,8 @@ async function logout() {
   document.getElementById('authView').classList.remove('hidden');
   document.getElementById('matchBox').classList.add('hidden');
   document.getElementById('matchCheatSheet').classList.add('hidden');
+  document.getElementById('registeredTicker').classList.add('hidden');
+  document.getElementById('tickerTrack').innerHTML = '';
   showMsg('homeMsg', '', '');
   resetToEmail();
 }
